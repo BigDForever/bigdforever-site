@@ -242,7 +242,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
 .ch::after{content:"WANTED";position:absolute;top:16px;right:14px;font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.18em;color:var(--muted);border:1.5px solid var(--line);padding:2px 6px;transform:rotate(4deg)}
 </style>
 
-<link rel="stylesheet" href="assets/faction.css?v=20261119a"><script src="assets/v11/v11-flags.js?v=20261111a"></script><link rel="stylesheet" href="assets/v11/v11.css?v=20261119b"><link rel="stylesheet" href="assets/v11/fx11.css?v=20261111a"><script src="assets/v11/v11.js?v=20261120a" defer></script><script src="assets/v11/fx11.js?v=20261120c" defer></script><link rel="stylesheet" href="assets/v11/pages11.css?v=20261125a"><script src="assets/v11/pages11.js?v=20261120a" defer></script><script src="assets/v11/tileglow.js?v=20261111a" defer></script>
+<link rel="stylesheet" href="assets/faction.css?v=20261119a"><script src="assets/v11/v11-flags.js?v=20261111a"></script><link rel="stylesheet" href="assets/v11/v11.css?v=20261119b"><link rel="stylesheet" href="assets/v11/fx11.css?v=20261111a"><script src="assets/v11/v11.js?v=20261129a" defer></script><script src="assets/v11/fx11.js?v=20261120c" defer></script><link rel="stylesheet" href="assets/v11/pages11.css?v=20261125a"><script src="assets/v11/pages11.js?v=20261120a" defer></script><script src="assets/v11/tileglow.js?v=20261111a" defer></script>
 <script src="assets/faction.js?v=20261119a"></script><script src="assets/sparkle.js?v=20261119h" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="514e18a2-39d1-4a61-b429-dae9f1b6f5bc" data-tag="bigd" data-domains="bigdforever.com,www.bigdforever.com"></script><script defer src="assets/track.js?v=20261123a"></script>
 </head>
@@ -358,7 +358,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opa
   <section class="sec band" id="challenge" aria-labelledby="ch-h">
     <div class="wrap">
       <div class="head">
-        <div class="eyebrow" id="ch-eyebrow">Open Season · 18 Nov – 2 Dec</div>
+        <div class="eyebrow" id="ch-eyebrow">Open Season · since 18 Nov · no end</div>
         <h2 id="ch-h">Bruh. It's on.</h2>
         <p class="lede" id="ch-lede"></p>
       </div>
@@ -422,7 +422,7 @@ const BIGD = {
   },
   // Manual fallback, used when the sheet links are empty or can't be loaded
   score: { alliance: 5, horde: 18, updated: "28 Nov" },   // kills in our posted videos (score-ledger.md); add every checked kill sheet   // e.g. updated: "Thu 5 Nov, 18:00"
-  challenge: { week: "Open Season", target: 3, endsAt: "2026-12-02T04:00:00Z", ends: "at EU weekly reset: Wednesday 2 December, 04:00 UTC (05:00 CET)" },
+  challenge: { week: "Open Season", target: 3, startsAt: "2026-11-18T04:00:00Z", endsAt: null, ends: "never" },   // Dejan 29 Nov: Open Season forever
   featured: [
     // { title: "1v3 at the Crossroads", character: "Gnomeslayer", faction: "horde", category: "Brag", url: "https://...", image: "" }
   ]
@@ -451,9 +451,9 @@ function renderScore(alliance, horde, updated, auto) {
 renderScore(BIGD.score.alliance, BIGD.score.horde, BIGD.score.updated, false);
 
 // challenge
-$("ch-eyebrow").textContent = "Open Season · 18 Nov – 2 Dec";
+$("ch-eyebrow").textContent = "Open Season · since 18 Nov · no end";
 $("ch-gnome").textContent = $("ch-milk").textContent = "Target: " + BIGD.challenge.target + " kills";
-$("ch-lede").textContent = "Started Wed 18 Nov at the EU reset, ends " + BIGD.challenge.ends + ". First three per faction to hit the target go into the Hall of Fame. The first bounty went to the Horde.";
+$("ch-lede").textContent = "Started Wed 18 Nov at the EU reset and never ends. First three per faction to hit the target go into the Hall of Fame. The first bounty went to the Horde.";
 const QUIPS = {a:["Belittle a gnome.", "Trim a beard.", "Take an ear. They have spares.", "Ground a sky elf.", "Dwarves: short temper, shorter health bar.", "Night elves: pretty ears, ugly deaths.", "Gnomes: small target, big points.", "Humans: so average it hurts. Make it hurt more.", "Sky elves: what goes up…", "Gnomes: no ladder needed.", "Humans: Stormwind's finest. Allegedly.", "Dwarves: drunk on ale, drunker on defeat.", "Night elves: Shadowmeld can't hide a corpse.", "Make the gnome's day shorter. Like the gnome.", "Paladins bubble. Bubbles pop.", "Kick a gnome. It's tradition.", "Sky elves: the fall is the fun part.", "Corpse run? That's a you problem.", "Fair fight. Unfair result.", "Spirit healer's getting overtime."], h:["Just die already.", "Green, smelly and dead.", "Milk runner-up.", "Undead: second death's the charm.", "Trolls: regenerate this.", "Tauren: the bigger they are…", "Orcs: zug zug, thud thud.", "Sky elves: clip their wings.", "Tauren: well done, not medium rare.", "Trolls: no regen for that.", "Undead: rot faster.", "Tauren: the steak is high.", "Zug zug? Zug done.", "Undead: rotten to the core.", "Rot purged.", "Corpse run? That's a you problem.", "Fair fight. Unfair result.", "Spirit healer's getting overtime."]};
 document.querySelectorAll(".quip").forEach(q => { const l = QUIPS[q.dataset.q]; q.textContent = l[Math.floor(Math.random()*l.length)]; });
 
@@ -532,6 +532,11 @@ function tick() {
   const d = launch - Date.now(), el = $("countdown");
   if (d <= 0) {
     // after launch: count down to the end of the current bounty (Dejan 20 Nov: Open Season countdown instead of "Forever is live")
+    if (!BIGD.challenge.endsAt) {
+      const t = Math.floor((Date.now() - new Date(BIGD.challenge.startsAt).getTime()) / 1000), D = Math.floor(t / 86400), Hh = Math.floor(t % 86400 / 3600), Mm = Math.floor(t % 3600 / 60), Ss = t % 60;
+      el.innerHTML = '<a href="challenge.html" style="color:inherit;text-decoration:none">' + BIGD.challenge.week + " is forever. Open for <b style=\"white-space:nowrap\">" + D + "d " + String(Hh).padStart(2, "0") + "h " + String(Mm).padStart(2, "0") + "m " + String(Ss).padStart(2, "0") + "s</b></a>";
+      setTimeout(tick, 1000); return;
+    }
     const end = new Date(BIGD.challenge.endsAt || 0).getTime(), left = end - Date.now();
     if (!(left > 0)) { el.innerHTML = "<b>" + BIGD.challenge.week + " is over.</b> Next bounty soon."; return; }
     const t = Math.floor(left / 1000), D = Math.floor(t / 86400), Hh = Math.floor(t % 86400 / 3600), Mm = Math.floor(t % 3600 / 60), Ss = t % 60;
