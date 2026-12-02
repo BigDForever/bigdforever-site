@@ -6,8 +6,8 @@
 <title>WoW Forever Weekly PvP Challenge, Alliance vs Horde · BigDForever</title>
 <link rel="canonical" href="https://bigdforever.com/challenge">
 <meta property="og:url" content="https://bigdforever.com/challenge">
-<meta name="description" content="WoW Forever Open Season, running since 18 Nov with no end date: every fair world PvP kill counts, every race, both factions. Rules, standings and the clock.">
-<meta property="og:title" content="Open Season: Bruh. It's on · BigDForever">
+<meta name="description" content="WoW Forever: Open Season Forever, running since 18 Nov with no end date: every fair world PvP kill counts, every race, both factions. Rules, standings and the clock.">
+<meta property="og:title" content="Open Season Forever: Bruh. It's on · BigDForever">
 <meta property="og:image" content="https://bigdforever.com/assets/art/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website"><meta property="og:site_name" content="BigDForever"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/art/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/art/icon-192.png"><link rel="apple-touch-icon" href="assets/art/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,7 +80,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 /*fix-top*/main.wrap{margin-top:28px}
 @media (max-width:420px){.top .back{font-size:14px}.top a.brand{font-size:21px}}
 </style>
-<link rel="stylesheet" href="assets/faction.css?v=20261119a"><script src="assets/v11/v11-flags.js?v=20261111a"></script><link rel="stylesheet" href="assets/v11/v11.css?v=20261119b"><link rel="stylesheet" href="assets/v11/fx11.css?v=20261111a"><script src="assets/v11/v11.js?v=20261129a" defer></script><script src="assets/v11/fx11.js?v=20261120c" defer></script><link rel="stylesheet" href="assets/v11/pages11.css?v=20261125a"><script src="assets/v11/pages11.js?v=20261120a" defer></script>
+<link rel="stylesheet" href="assets/faction.css?v=20261119a"><script src="assets/v11/v11-flags.js?v=20261111a"></script><link rel="stylesheet" href="assets/v11/v11.css?v=20261119b"><link rel="stylesheet" href="assets/v11/fx11.css?v=20261111a"><script src="assets/v11/v11.js?v=20261202a" defer></script><script src="assets/v11/fx11.js?v=20261120c" defer></script><link rel="stylesheet" href="assets/v11/pages11.css?v=20261202a"><script src="assets/v11/pages11.js?v=20261120a" defer></script>
 <script src="assets/faction.js?v=20261119a"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="514e18a2-39d1-4a61-b429-dae9f1b6f5bc" data-tag="bigd" data-domains="bigdforever.com,www.bigdforever.com"></script><script defer src="assets/track.js?v=20261123a"></script>
 </head>
@@ -88,9 +88,9 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <header class="top"><a class="brand" href="./"><img src="emblem.jpg" alt="">Big<span>D</span>Forever</a><a class="back" href="./">Back to the war</a></header>
 <main class="wrap">
   <section>
-    <div class="eyebrow" id="wk">Open Season · since 18 Nov · no end</div>
+    <div class="eyebrow" id="wk">Open Season Forever · since 18 Nov</div>
     <h1 id="ttl">Bruh. It's on.</h1>
-    <p class="lede">Open Season never closes. Every race, every fair kill in the open world counts. Proof in a clip or chat, first three hunters per side to hit the target get carved into the Hall of Fame. The faction with more kills holds the bragging rights, for now.</p>
+    <p class="lede">Open Season Forever never closes. Every race, every fair kill in the open world counts. Proof in a clip or chat, first three hunters per side to hit the target get carved into the Hall of Fame. The faction with more kills holds the bragging rights, for now.</p>
   </section>
 
   <div class="clock" aria-live="polite"><span class="l" id="clock-l">Open for</span><span class="t" id="clock">--</span><span class="end" id="clock-end"></span></div>
@@ -131,7 +131,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 
   <div class="prize">
     <b>What you win</b>
-    <p>The first 3 hunters per faction to reach the target go into the <a href="halls.html">Hall of Fame</a> and get named in the first War Report. The faction with more kills wins Open Season and gets bragging rights until the next reset.</p>
+    <p>The first 3 hunters per faction to reach the target go into the <a href="halls.html">Hall of Fame</a> and get named in the first War Report. The faction with more kills leads Open Season Forever and gets bragging rights until the next reset.</p>
   </div>
 
   <section>
@@ -159,12 +159,12 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 <script>
 // EDIT THIS BLOCK. hunters: [{name, kills}] (checked kills only). Standings sort themselves.
 const CH = {
-  week: "Open Season",
+  week: "Open Season Forever",
   title: "Bruh. It's on.",
   target: 3,
   starts: "2026-11-18T04:00:00Z",
   ends: null,   // Dejan 29 Nov: "Extend open season until forever" -> no end date; the clock counts UP from the start.
-  endsText: "never. Open Season is forever.",
+  endsText: "never. It's Open Season Forever.",
   horde:    { hunters: [{name:"Skelf", kills:3}, {name:"Light", kills:5}] },  // Open Season: Horde kills on any Alliance player
   alliance: { hunters: [{name:"Kalindus Lightfinger", kills:1}, {name:"Umbrick Ironfist", kills:1}, {name:"Axelton Rosencrest", kills:1}, {name:"Flora Sandes", kills:1}, {name:"Thicc Adonis", kills:1}, {name:"Melia Sidiras", kills:1}] }   // Open Season: Alliance kills on any Horde player
 };
@@ -180,11 +180,11 @@ function board(side, el, totEl){
   document.getElementById(el).innerHTML = rows.join('');
 }
 board('horde','slots-h','tot-h'); board('alliance','slots-a','tot-a');
-document.getElementById('wk').textContent = 'Open Season · since 18 Nov · no end';
+document.getElementById('wk').textContent = 'Open Season Forever · since 18 Nov';
 const QUIPS = {a:["Belittle a gnome.", "Trim a beard.", "Take an ear. They have spares.", "Ground a sky elf.", "Dwarves: short temper, shorter health bar.", "Night elves: pretty ears, ugly deaths.", "Gnomes: small target, big points.", "Humans: so average it hurts. Make it hurt more.", "Sky elves: what goes up…", "Gnomes: no ladder needed.", "Humans: Stormwind's finest. Allegedly.", "Dwarves: drunk on ale, drunker on defeat.", "Night elves: Shadowmeld can't hide a corpse.", "Make the gnome's day shorter. Like the gnome.", "Paladins bubble. Bubbles pop.", "Kick a gnome. It's tradition.", "Sky elves: the fall is the fun part.", "Corpse run? That's a you problem.", "Fair fight. Unfair result.", "Spirit healer's getting overtime."], h:["Just die already.", "Green, smelly and dead.", "Milk runner-up.", "Undead: second death's the charm.", "Trolls: regenerate this.", "Tauren: the bigger they are…", "Orcs: zug zug, thud thud.", "Sky elves: clip their wings.", "Tauren: well done, not medium rare.", "Trolls: no regen for that.", "Undead: rot faster.", "Tauren: the steak is high.", "Zug zug? Zug done.", "Undead: rotten to the core.", "Rot purged.", "Corpse run? That's a you problem.", "Fair fight. Unfair result.", "Spirit healer's getting overtime."]};
 document.querySelectorAll('.quip').forEach(q => { const l = QUIPS[q.dataset.q]; q.textContent = l[Math.floor(Math.random()*l.length)]; });
 document.getElementById('ttl').textContent = CH.title;
-document.getElementById('clock-end').textContent = CH.ends ? 'Ends ' + CH.endsText : 'No end date. Open Season is forever.';
+document.getElementById('clock-end').textContent = CH.ends ? 'Ends ' + CH.endsText : 'No end date. That\'s the Forever part.';
 function tick(){
   const now = Date.now(), s = Date.parse(CH.starts), e = CH.ends ? Date.parse(CH.ends) : Infinity;
   let to, label;

@@ -385,3 +385,4 @@ html.v11-challenge-b .next > div:hover{border-style:dashed;border-color:var(--li
   html.v11-podium body[data-hall="fame"] .p11-lead .p11-statue{border-radius:8px;margin-bottom:-.6cqw;box-shadow:0 1.4cqw 2cqw -1cqw #000}
   html.v11-podium body[data-hall="fame"] .p11-lead .p11-vacant{background:linear-gradient(180deg,#221c14,#16120d)}
 }
+html.v11-halls .p11-wings .wing-head{overflow-x:clip}
